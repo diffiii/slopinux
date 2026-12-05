@@ -1,0 +1,8 @@
+# Demo network (throwaway).
+127.0.0.1 localhost
+10.0.0.1 alpha
+10.0.0.2 beta
+10.0.0.3 gamma
+fd00::1 alpha
+fd00::2 beta
+fd00::3 gamma

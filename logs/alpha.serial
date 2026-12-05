@@ -1,0 +1,32 @@
+DEMO-START alpha
+alpha# cat /etc/slop/slopnet/eth0.conf
+address = 10.0.0.1/24
+address = fd00::1/64
+alpha# slopnet up
+alpha# slopnet addr show eth0
+eth0 inet 10.0.0.1/24 scope=global
+eth0 inet6 fd00::1/64 scope=global
+waiting for beta and gamma ...
+alpha# slopnet ping -c 3 beta
+reply from 10.0.0.2: seq=1 time=3.440 ms
+reply from 10.0.0.2: seq=2 time=3.698 ms
+reply from 10.0.0.2: seq=3 time=7.882 ms
+10.0.0.2: 3 sent, 3 received
+alpha# slopnet ping -c 2 fd00::2
+reply from fd00::2: seq=1 time=97.135 ms
+reply from fd00::2: seq=2 time=13.586 ms
+fd00::2: 2 sent, 2 received
+alpha# slopnet lookup gamma
+gamma inet 10.0.0.3
+gamma inet6 fd00::3
+alpha# /bin/demo-chat send alpha 10.0.0.2 7000 hello beta, this is alpha
+  [chat] alpha -> 10.0.0.2:7000 "hello beta, this is alpha"
+  [chat] alpha received from 10.0.0.3: "hello alpha, this is gamma"
+  [chat] reply: "beta got your message"
+  [chat] alpha -> 10.0.0.2:7000 "hello beta, this is alpha"
+  [chat] reply: "beta got your message"
+alpha# slopnet route
+inet 10.0.0.0/24 dev=eth0 proto=kernel scope=link src=10.0.0.1
+inet6 fd00::/64 dev=eth0 proto=kernel scope=global metric=256
+inet6 fe80::/64 dev=eth0 proto=kernel scope=global metric=256
+DEMO-DONE alpha
